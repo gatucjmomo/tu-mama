@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurial Productos Químicos – Gestión de Certificaciones</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- DEMO BANNER -->
+  <div class="demo-banner">
+    <span class="demo-icon">⚠</span>
+    Sistema demostrativo. Los datos mostrados son ficticios y no corresponden a consultas reales.
+  </div>
+
+  <div class="app-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">AQ</div>
+        <div class="logo-text">
+          <span class="logo-main">Aurial</span>
+          <span class="logo-sub">Productos Químicos</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-label">PRINCIPAL</span>
+        <a class="nav-item active" data-screen="dashboard" onclick="navigate('dashboard', this)">
+          <span class="nav-icon">⊞</span> Dashboard
+        </a>
+        <a class="nav-item" data-screen="verificacion" onclick="navigate('verificacion', this)">
+          <span class="nav-icon">🔍</span> Verificación de CUIT
+        </a>
+        <span class="nav-label">GESTIÓN</span>
+        <a class="nav-item" data-screen="historial" onclick="navigate('historial', this)">
+          <span class="nav-icon">📋</span> Historial
+        </a>
+        <a class="nav-item" data-screen="alertas" onclick="navigate('alertas', this)">
+          <span class="nav-icon">🔔</span> Alertas
+          <span class="nav-badge">3</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="user-avatar-sm">JR</div>
+          <div class="user-info">
+            <span class="user-name">Juan Rodríguez</span>
+            <span class="user-role">Operador</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+
+      <!-- HEADER -->
+      <header class="topbar">
+        <button class="burger-btn" onclick="toggleSidebar()">☰</button>
+        <div class="topbar-left">
+          <h1 class="topbar-title">Gestión de Certificaciones</h1>
+          <div class="breadcrumb" id="breadcrumb">
+            <span>Inicio</span> <span class="bc-sep">›</span> <span class="bc-active">Dashboard</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" placeholder="Buscar cliente o CUIT..." />
+          </div>
+          <button class="icon-btn notif-btn" onclick="toggleToast()">
+            🔔
+            <span class="notif-dot"></span>
+          </button>
+          <div class="topbar-date" id="topbar-date"></div>
+          <div class="user-avatar">JR</div>
+        </div>
+      </header>
+
+      <!-- SCREENS -->
+      <main class="content-area">
+
+        <!-- ===== SCREEN: DASHBOARD ===== -->
+        <section class="screen active" id="screen-dashboard">
+          <div class="screen-header">
+            <h2 class="screen-title">Dashboard</h2>
+            <p class="screen-subtitle">Resumen general del sistema de certificaciones</p>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-icon kpi-blue">👥</div>
+              <div class="kpi-info">
+                <span class="kpi-value">245</span>
+                <span class="kpi-label">Clientes registrados</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon kpi-green">✔</div>
+              <div class="kpi-info">
+                <span class="kpi-value" style="color:#10B981">198</span>
+                <span class="kpi-label">Certificaciones vigentes</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon kpi-yellow">⏳</div>
+              <div class="kpi-info">
+                <span class="kpi-value" style="color:#F59E0B">34</span>
+                <span class="kpi-label">Próximas a vencer</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon kpi-red">✕</div>
+              <div class="kpi-info">
+                <span class="kpi-value" style="color:#EF4444">13</span>
+                <span class="kpi-label">Vencidas</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <!-- CHART -->
+            <div class="card chart-card">
+              <div class="card-header">
+                <h3 class="card-title">Distribución de Certificaciones</h3>
+                <span class="card-tag">Tiempo real</span>
+              </div>
+              <div class="chart-wrap">
+                <div class="donut-wrap">
+                  <svg viewBox="0 0 120 120" class="donut-svg">
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="#F8FAFC" stroke-width="18"/>
+                    <!-- Vigentes 80% = 251.3 -->
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="#10B981" stroke-width="18"
+                      stroke-dasharray="251.3 64.1" stroke-dashoffset="0" class="donut-seg"/>
+                    <!-- Próximas 14% = 44.0 -->
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="#F59E0B" stroke-width="18"
+                      stroke-dasharray="44.0 271.4" stroke-dashoffset="-251.3" class="donut-seg"/>
+                    <!-- Vencidas 6% = 18.8 -->
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="#EF4444" stroke-width="18"
+                      stroke-dasharray="18.8 296.6" stroke-dashoffset="-295.3" class="donut-seg"/>
+                    <text x="60" y="55" text-anchor="middle" class="donut-center-num">245</text>
+                    <text x="60" y="70" text-anchor="middle" class="donut-center-lbl">total</text>
+                  </svg>
+                </div>
+                <div class="chart-legend">
+                  <div class="legend-item">
+                    <span class="legend-dot" style="background:#10B981"></span>
+                    <span class="legend-text">Vigentes</span>
+                    <span class="legend-pct">80%</span>
+                  </div>
+                  <div class="legend-item">
+                    <span class="legend-dot" style="background:#F59E0B"></span>
+                    <span class="legend-text">Próx. a vencer</span>
+                    <span class="legend-pct">14%</span>
+                  </div>
+                  <div class="legend-item">
+                    <span class="legend-dot" style="background:#EF4444"></span>
+                    <span class="legend-text">Vencidas</span>
+                    <span class="legend-pct">6%</span>
+                  </div>
+                  <div class="progress-bars">
+                    <div class="prog-row">
+                      <span>Vigentes</span>
+                      <div class="prog-bar-track"><div class="prog-bar-fill green" style="width:80%"></div></div>
+                      <span>80%</span>
+                    </div>
+                    <div class="prog-row">
+                      <span>Por vencer</span>
+                      <div class="prog-bar-track"><div class="prog-bar-fill yellow" style="width:14%"></div></div>
+                      <span>14%</span>
+                    </div>
+                    <div class="prog-row">
+                      <span>Vencidas</span>
+                      <div class="prog-bar-track"><div class="prog-bar-fill red" style="width:6%"></div></div>
+                      <span>6%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SUMMARY TABLE -->
+            <div class="card table-card">
+              <div class="card-header">
+                <h3 class="card-title">Resumen de Clientes</h3>
+                <button class="btn-outline" onclick="navigate('verificacion', document.querySelector('[data-screen=verificacion]'))">+ Verificar</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Cliente</th>
+                      <th>CUIT</th>
+                      <th>Estado</th>
+                      <th>Vencimiento</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Cliente Químico Activo S.A.</td><td>20-04099999-0</td><td><span class="badge badge-green">VIGENTE</span></td><td>15/12/2026</td></tr>
+                    <tr><td>Industrias del Sur SRL</td><td>30-67670000-1</td><td><span class="badge badge-yellow">POR VENCER</span></td><td>15/07/2026</td></tr>
+                    <tr><td>Procesos Industriales S.A.</td><td>27-91218000-3</td><td><span class="badge badge-red">VENCIDO</span></td><td>10/01/2025</td></tr>
+                    <tr><td>QuimPlast Argentina S.A.</td><td>30-55443210-8</td><td><span class="badge badge-green">VIGENTE</span></td><td>20/03/2027</td></tr>
+                    <tr><td>Distribuidora Norte S.R.L.</td><td>20-33112299-5</td><td><span class="badge badge-green">VIGENTE</span></td><td>08/09/2026</td></tr>
+                    <tr><td>Agrochem del Litoral S.A.</td><td>33-78901234-9</td><td><span class="badge badge-yellow">POR VENCER</span></td><td>30/08/2026</td></tr>
+                    <tr><td>Laboratorios Río Hondo</td><td>27-12398765-4</td><td><span class="badge badge-green">VIGENTE</span></td><td>14/11/2026</td></tr>
+                    <tr><td>TecnoQuim S.R.L.</td><td>30-98012345-7</td><td><span class="badge badge-red">VENCIDO</span></td><td>05/02/2025</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== SCREEN: VERIFICACIÓN ===== -->
+        <section class="screen" id="screen-verificacion">
+          <div class="screen-header">
+            <h2 class="screen-title">Verificación de CUIT</h2>
+            <p class="screen-subtitle">Consulte el estado de certificación de un cliente</p>
+          </div>
+
+          <div class="verif-layout">
+            <div class="card verif-card">
+              <div class="card-header">
+                <h3 class="card-title">Consulta de Certificación</h3>
+              </div>
+              <div class="verif-form">
+                <label class="form-label">CUIT del cliente</label>
+                <div class="input-row">
+                  <input type="text" id="cuit-input" class="form-input" placeholder="Ej: 0409, 6767, 91218" maxlength="20" />
+                  <button class="btn-primary" id="verif-btn" onclick="verificar()">
+                    🔍 Verificar Certificación
+                  </button>
+                </div>
+                <p class="form-hint">Ingrese el CUIT para consultar el estado de certificación ante SEDRONAR.</p>
+              </div>
+
+              <!-- LOADER -->
+              <div class="loader-wrap" id="loader-wrap" style="display:none">
+                <div class="loader-spinner"></div>
+                <p class="loader-msg" id="loader-msg">Consultando información...</p>
+                <div class="progress-track">
+                  <div class="progress-fill" id="progress-fill"></div>
+                </div>
+              </div>
+
+              <!-- RESULT -->
+              <div id="result-wrap" style="display:none">
+                <div class="result-card" id="result-card">
+                  <div class="result-header" id="result-header">
+                    <div>
+                      <div class="result-razon" id="result-razon"></div>
+                      <div class="result-tipo" id="result-tipo"></div>
+                    </div>
+                    <span class="badge badge-lg" id="result-badge"></span>
+                  </div>
+                  <div class="result-body">
+                    <div class="result-field">
+                      <span class="rf-label">Estado</span>
+                      <span class="rf-value" id="result-estado"></span>
+                    </div>
+                    <div class="result-field">
+                      <span class="rf-label">Fecha de vencimiento</span>
+                      <span class="rf-value" id="result-fecha"></span>
+                    </div>
+                    <div class="result-field">
+                      <span class="rf-label">CUIT consultado</span>
+                      <span class="rf-value" id="result-cuit"></span>
+                    </div>
+                  </div>
+                  <div class="result-msg" id="result-msg"></div>
+                  <div class="result-actions">
+                    <button class="btn-primary btn-sm" onclick="openModal('modal-save')">💾 Guardar resultado</button>
+                    <button class="btn-outline btn-sm" onclick="openModal('modal-detail')">📄 Ver detalle</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TIPS CARD -->
+            <div class="card tips-card">
+              <div class="card-header">
+                <h3 class="card-title">Guía de uso</h3>
+              </div>
+              <ul class="tips-list">
+                <li>Ingrese el CUIT del cliente sin guiones ni espacios.</li>
+                <li>El sistema consultará la base de datos de certificaciones.</li>
+                <li>Los resultados posibles son: <strong>Vigente</strong>, <strong>Por vencer</strong> o <strong>Vencido</strong>.</li>
+                <li>Puede guardar el resultado para el historial.</li>
+              </ul>
+              <div class="tips-demo">
+                <p class="tips-demo-title">CUITs de prueba:</p>
+                <div class="demo-chips">
+                  <span class="chip chip-green" onclick="fillCuit('0409')">0409 → Vigente</span>
+                  <span class="chip chip-yellow" onclick="fillCuit('6767')">6767 → Por vencer</span>
+                  <span class="chip chip-red" onclick="fillCuit('91218')">91218 → Vencido</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== SCREEN: HISTORIAL ===== -->
+        <section class="screen" id="screen-historial">
+          <div class="screen-header">
+            <h2 class="screen-title">Historial de Verificaciones</h2>
+            <p class="screen-subtitle">Registro de todas las consultas realizadas</p>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Consultas recientes</h3>
+              <div class="filter-row">
+                <select class="form-select">
+                  <option>Todos los estados</option>
+                  <option>Vigente</option>
+                  <option>Por vencer</option>
+                  <option>Vencido</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Usuario</th>
+                    <th>CUIT consultado</th>
+                    <th>Resultado</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="historial-tbody">
+                  <!-- filled by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== SCREEN: ALERTAS ===== -->
+        <section class="screen" id="screen-alertas">
+          <div class="screen-header">
+            <h2 class="screen-title">Alertas del Sistema</h2>
+            <p class="screen-subtitle">Notificaciones y avisos importantes</p>
+          </div>
+
+          <div class="alertas-grid">
+            <div class="alerta-section">
+              <h3 class="alerta-section-title alerta-title-red">🚨 Críticas</h3>
+              <div class="alert-card alert-red">
+                <div class="alert-icon">🚨</div>
+                <div class="alert-body">
+                  <strong>Procesos Industriales S.A.</strong>
+                  <p>Certificación vencida desde el 10/01/2025. No se recomienda continuar con operaciones.</p>
+                  <span class="alert-time">Hace 3 horas</span>
+                </div>
+                <button class="alert-dismiss" onclick="this.closest('.alert-card').remove()">✕</button>
+              </div>
+              <div class="alert-card alert-red">
+                <div class="alert-icon">🚨</div>
+                <div class="alert-body">
+                  <strong>TecnoQuim S.R.L.</strong>
+                  <p>Certificación vencida desde el 05/02/2025. Requiere renovación urgente.</p>
+                  <span class="alert-time">Hace 1 día</span>
+                </div>
+                <button class="alert-dismiss" onclick="this.closest('.alert-card').remove()">✕</button>
+              </div>
+            </div>
+
+            <div class="alerta-section">
+              <h3 class="alerta-section-title alerta-title-yellow">⚠ Advertencias</h3>
+              <div class="alert-card alert-yellow">
+                <div class="alert-icon">⚠</div>
+                <div class="alert-body">
+                  <strong>Industrias del Sur SRL</strong>
+                  <p>La certificación vencerá el 15/07/2026. Se recomienda iniciar la renovación a la brevedad.</p>
+                  <span class="alert-time">Hace 2 horas</span>
+                </div>
+                <button class="alert-dismiss" onclick="this.closest('.alert-card').remove()">✕</button>
+              </div>
+              <div class="alert-card alert-yellow">
+                <div class="alert-icon">⚠</div>
+                <div class="alert-body">
+                  <strong>Agrochem del Litoral S.A.</strong>
+                  <p>Certificación próxima a vencer el 30/08/2026. Iniciar trámite de renovación.</p>
+                  <span class="alert-time">Hace 5 horas</span>
+                </div>
+                <button class="alert-dismiss" onclick="this.closest('.alert-card').remove()">✕</button>
+              </div>
+            </div>
+
+            <div class="alerta-section">
+              <h3 class="alerta-section-title alerta-title-blue">ℹ Informativas</h3>
+              <div class="alert-card alert-blue">
+                <div class="alert-icon">ℹ</div>
+                <div class="alert-body">
+                  <strong>Cliente Químico Activo S.A.</strong>
+                  <p>Certificación vigente hasta el 15/12/2026. El cliente puede operar normalmente.</p>
+                  <span class="alert-time">Hace 1 hora</span>
+                </div>
+                <button class="alert-dismiss" onclick="this.closest('.alert-card').remove()">✕</button>
+              </div>
+              <div class="alert-card alert-blue">
+                <div class="alert-icon">ℹ</div>
+                <div class="alert-body">
+                  <strong>Sistema</strong>
+                  <p>Se han registrado 12 nuevas verificaciones en las últimas 24 horas.</p>
+                  <span class="alert-time">Hace 30 min</span>
+                </div>
+                <button class="alert-dismiss" onclick="this.closest('.alert-card').remove()">✕</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <span class="toast-icon">✔</span>
+    <span id="toast-msg">Acción completada</span>
+  </div>
+
+  <!-- MODAL: GUARDAR -->
+  <div class="modal-overlay" id="modal-save" onclick="closeModalOut(event, 'modal-save')">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Guardar resultado</h3>
+        <button onclick="closeModal('modal-save')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>¿Desea guardar el resultado de la verificación en el historial?</p>
+        <div class="modal-field">
+          <label>Observaciones (opcional)</label>
+          <textarea class="form-textarea" placeholder="Ingrese observaciones..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-outline" onclick="closeModal('modal-save')">Cancelar</button>
+        <button class="btn-primary" onclick="guardarYCerrar()">💾 Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DETALLE -->
+  <div class="modal-overlay" id="modal-detail" onclick="closeModalOut(event, 'modal-detail')">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Detalle de Certificación</h3>
+        <button onclick="closeModal('modal-detail')">✕</button>
+      </div>
+      <div class="modal-body" id="modal-detail-body">
+        <div class="detail-grid">
+          <div class="detail-row"><span>Razón Social</span><span id="d-razon">—</span></div>
+          <div class="detail-row"><span>Tipo</span><span id="d-tipo">—</span></div>
+          <div class="detail-row"><span>Estado</span><span id="d-estado">—</span></div>
+          <div class="detail-row"><span>Vencimiento</span><span id="d-fecha">—</span></div>
+          <div class="detail-row"><span>Fuente</span><span>SEDRONAR (simulado)</span></div>
+          <div class="detail-row"><span>Fecha de consulta</span><span id="d-hoy">—</span></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-outline" onclick="closeModal('modal-detail')">Cerrar</button>
+        <button class="btn-primary" onclick="closeModal('modal-detail'); openModal('modal-save')">💾 Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
